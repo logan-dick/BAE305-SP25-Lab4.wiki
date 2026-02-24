@@ -21,16 +21,20 @@ Procedure:
 First, we started Arduino IDE on the computer. Then we decided to build the circuit on our board before connecting it to the computer. We chose the appropriate port for the board. After running the Blink code, we observed the expected 1 second period of the LED blinking and turning off. To investigate the amount of time for the delay that would cause the LED to appear constantly illuminated, we decreased the delay value from 1000 ms to 500 ms. This did not result in constant illumination, so we tested 200 ms, then 50 ms, then finally 10 ms. 10 ms was the correct threshold value where the LED appears constantly illuminated for our circuit while running the Blink code.  
 
 <img alt="BlinkCode10ms" src="https://github.com/user-attachments/assets/049939f1-ab22-416e-8cd9-54c89e546166" />
+
 *Figure 1. Blink Code for LED to Appear Constantly On*
 
 ### Part 2: Controlling LED with a Potentiometer
 We added the potentiometer to our circuit, connecting it to 5V, pin A0, and ground. After verifying the Baud rate to be correct using the serial monitor tool, we ran the AnalogReadSerial code. As we adjusted the potentiometer, we observed the number output printed on ArduinoIDE to be changing as well. That verified that the code worked with our board. We then inserted the Blink code into the AnalogReadSerial code. This was done by copying and pasting the code under the void loop and void setup in Blink into their respective sections in the new AnalogReadSerial code. Then for the delay value used by the Blink portion of the code, we replaced the integer value with the variable sensorValue. Running this code, we observed that as we turned the potentiometer the delay between blinks of the LED was lengthened or shortened, depending on the direction the potentiometer was rotated.
 
-Figure 2. AnalogReadSerial Code with Blink Code Integrated  
-![Figure 2. AnalogReadSerial Code with Blink Code Integrated](images/figure_2.png)
+<img alt="AnalogFig2" src="https://github.com/user-attachments/assets/af5f71c9-3fc9-468b-ae6c-5a7990190fbb" />
 
-Figure 3. Schematic of Potentiometer Circuit  
-![Figure 3. Schematic of Potentiometer Circuit](images/figure_3.jpg)
+*Figure 2. AnalogReadSerial Code with Blink Code Integrated*
+
+ 
+![SchematicPotentiometer](https://github.com/user-attachments/assets/f929cf6a-9a3c-4e7e-87bb-b35c4dff733e)
+
+*Figure 3. Schematic of Potentiometer Circuit*
 
 ### Part 3: Controlling the LED with a Photoresistor
  After replacing the potentiometer from the previous part with a photoresistor in series with a 10 kOhm resistor, we reassigned the power, ground and pin to the appropriate places on the new addition. To test the photoresistor’s capabilities, we ran the code from the previous part. It displayed values corresponding to the light levels that the photoresistor was detecting. To maximize the value, we used a flashlight from a phone and placed it right against the top of the photoresistor. This yielded a maximum value of 1020. To minimize the value, we covered the photoresistor with two fingers from one hand, then cupped another hand around those fingers. This yielded a minimum value of 205. After testing that, we inserted an if-else statement into the code. We needed the LED to turn on when the light level being detected was low. Based on our maximum, minimum, and observed relative average values printed, we decided that above a value of 700 being printed was when the LED should turn on. In the lab, the effectiveness of this process was tested by turning the lights out and observing that the LED lit up as expected. It also turned off after the lights came back on. 
