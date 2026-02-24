@@ -39,30 +39,48 @@ We added the potentiometer to our circuit, connecting it to 5V, pin A0, and grou
 ### Part 3: Controlling the LED with a Photoresistor
  After replacing the potentiometer from the previous part with a photoresistor in series with a 10 kOhm resistor, we reassigned the power, ground and pin to the appropriate places on the new addition. To test the photoresistor’s capabilities, we ran the code from the previous part. It displayed values corresponding to the light levels that the photoresistor was detecting. To maximize the value, we used a flashlight from a phone and placed it right against the top of the photoresistor. This yielded a maximum value of 1020. To minimize the value, we covered the photoresistor with two fingers from one hand, then cupped another hand around those fingers. This yielded a minimum value of 205. After testing that, we inserted an if-else statement into the code. We needed the LED to turn on when the light level being detected was low. Based on our maximum, minimum, and observed relative average values printed, we decided that above a value of 700 being printed was when the LED should turn on. In the lab, the effectiveness of this process was tested by turning the lights out and observing that the LED lit up as expected. It also turned off after the lights came back on. 
 
-Figure 4. AnalogReadSerial Code Adjusted to Activate LED at Certain Photoresistor Value  
-![Figure 4. AnalogReadSerial Code Adjusted to Activate LED at Certain Photoresistor Value](images/figure_4.png)
 
-Figure 5. Photoresistor Circuit  
-![Figure 5. Photoresistor Circuit](images/figure_5.jpg)
+<img alt="Screenshot 2026-02-11 152203" src="https://github.com/user-attachments/assets/363f9181-5e34-4736-9cb0-b0dfce6d835f" />
+
+*Figure 4. AnalogReadSerial Code Adjusted to Activate LED at Certain Photoresistor Value* 
+
+
+![SchematicPhotoresistor](https://github.com/user-attachments/assets/d48b668f-3631-404c-b0f7-42a38ccf18d9)
+
+*Figure 5. Schematic of Photoresistor Circuit*
 
 ### Part 4: LED Dimmer Using PWM
 After reverting the circuit to the version with the potentiometer and ensuring that the pin it is connected to is PWM compatible, we needed to add code that remaps voltage values read from the potentiometer from the range 0-1023 into the range 0-255. To do this, we created an integer variable that uses the map function and inputted our ranges, along with the sensorValue variable. We also used the analogWrite function to print the remapped value as read from pin 11. We observed the results of this part on the oscilloscope. After connecting the oscilloscope to the pin, we adjusted the horizontal range until the graph was fit to be analyzed.
 
-Figure 6. AnalogReadSerial Code for Remapping Voltage Values  
-![Figure 6. AnalogReadSerial Code for Remapping Voltage Values](images/figure_6.png)
+
+<img alt="AnalogPart4withmapval" src="https://github.com/user-attachments/assets/8a51607f-9972-4d46-bdf4-76e7ca7ddb53" />
+
+*Figure 6. AnalogReadSerial Code for Remapping Voltage Values* 
+
 
 ## Results
-Figure 7. Potentiometer Circuit  
-![Figure 7. Potentiometer Circuit](images/figure_7.jpg)
 
-Figure 8. LED Turning on in Low Light Level  
-![Figure 8. LED Turning on in Low Light Level](images/figure_8.jpg)
 
-Figure 9. Oscilloscope Showing Short Period Due to Left-Turned Potentiometer  
-![Figure 9. Oscilloscope Showing Short Period Due to Left-Turned Potentiometer](images/figure_9.jpg)
+![PotentiometerCircuitLab4](https://github.com/user-attachments/assets/f8dcd803-8aca-4ba8-9d58-fc391c98a7ae)
 
-Figure 10. Oscilloscope Showing Long Period Due to Right-Turned Potentiometer  
-![Figure 10. Oscilloscope Showing Long Period Due to Right-Turned Potentiometer](images/figure_10.jpg)
+*Figure 7. Potentiometer Circuit*
+
+
+![LEDTurningoninDarkLab4](https://github.com/user-attachments/assets/d12ac5a6-f012-4c86-a5c1-e0099495a786)
+
+*Figure 8. LED Turning on in Low Light Level*
+
+
+
+![OscopewithPotLeft](https://github.com/user-attachments/assets/a56d035e-3540-4b9a-a0d8-851632a8f265)
+
+*Figure 9. Oscilloscope Showing Short Period Due to Left-Turned Potentiometer*
+
+
+![OscopewithPotRight](https://github.com/user-attachments/assets/f8fe6d79-eb23-4814-9d07-b7dd76c392dc)
+
+*Figure 10. Oscilloscope Showing Long Period Due to Right-Turned Potentiometer*
+
 
 ## Discussion
 Part 1:  
